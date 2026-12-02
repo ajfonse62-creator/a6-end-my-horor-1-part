@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЧАСТЬ 2: АНДРЕЙ (ОКЛАХОМА -> ТЕХАС) // ICQ 2011</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        body {
+            margin: 0; padding: 0;
+            background: #06080d;
+            color: #fff;
+            font-family: "Tahoma", sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Сцена 1: Окно ICQ (2011 год) */
+        .icq-desktop {
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #1b3b66 0%, #091526 100%);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .icq-window {
+            width: 460px; max-width: 94vw;
+            background: #eef3f8;
+            border: 3px solid #3c8c2b;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            overflow: hidden;
+            color: #111;
+        }
+        .icq-header {
+            background: linear-gradient(180deg, #62bd46 0%, #3d8f24 100%);
+            color: #fff;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .icq-sub {
+            background: #dce8d8;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-bottom: 1px solid #b5c9ae;
+            color: #264d19;
+        }
+        .icq-chat {
+            height: 240px;
+            background: #fff;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #99b394;
+            overflow-y: auto;
+            font-size: 13px;
+            user-select: text;
+        }
+        .icq-msg { margin: 7px 0; line-height: 1.4; }
+        .icq-controls { padding: 0 10px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+        .icq-btn {
+            background: linear-gradient(180deg, #fff 0%, #dce8d8 100%);
+            border: 1px solid #4e8c3b;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            color: #1d3d13;
+        }
+        .icq-btn:hover { background: #c5e0bd; }
+
+        /* Сцена 2: Дом Давида в Техасе и схватка с топором */
+        #house-scene {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 45%, #1a0f0a 0%, #050302 70%, #000 100%);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        .hallway {
+            position: relative;
+            width: 340px;
+            height: 430px;
+            background: #0a0503;
+            border: 6px solid #1f120b;
+            box-shadow: 0 0 60px #000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Пожарный топор в руках Андрея */
+        .axe-container {
+            position: fixed;
+            bottom: -10px;
+            right: 14%;
+            width: 220px;
+            height: 240px;
+            pointer-events: none;
+            z-index: 70;
+            transform-origin: bottom right;
+            transition: transform 0.08s;
+        }
+        .axe-handle {
+            width: 18px;
+            height: 210px;
+            background: #6e3b19;
+            border: 2px solid #3b1d0a;
+            position: absolute;
+            bottom: 0;
+            right: 40px;
+            transform: rotate(-18deg);
+        }
+        .axe-blade {
+            width: 75px;
+            height: 55px;
+            background: linear-gradient(90deg, #444 0%, #bbb 85%, #fff 100%);
+            border: 2px solid #222;
+            border-radius: 6px 2px 2px 18px;
+            position: absolute;
+            top: 28px;
+            right: 65px;
+            transform: rotate(-18deg);
+        }
+        .axe-swing {
+            transform: rotate(-55deg) translate(-40px, 20px) !important;
+        }
+
+        /* Полоска здоровья / страха монстра */
+        .boss-bar-wrap {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            background: #1a0000;
+            border: 2px solid #ff3333;
+            padding: 4px;
+            z-index: 80;
+            display: none;
+            text-align: center;
+            font-family: "Courier New", monospace;
+        }
+        .boss-bar {
+            height: 14px;
+            width: 100%;
+            background: #ff2222;
+            transition: width 0.2s;
+        }
+
+        /* Нижняя панель сюжета и кнопка удара */
+        .bottom-ui {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            z-index: 90;
+            font-family: "Courier New", monospace;
+        }
+        .caption {
+            background: rgba(0, 0, 0, 0.88);
+            border-left: 4px solid #ffaa44;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #f0e2d0;
+        }
+        .fight-btn {
+            background: #3d0000;
+            color: #ffdd44;
+            border: 2px solid #ffdd44;
+            padding: 13px 28px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        .fight-btn:active { transform: scale(0.95); background: #ffdd44; color: #000; }
+
+        /* Тряска при ударе топором */
+        @keyframes hitShake {
+            0% { transform: translate(8px, -6px); }
+            50% { transform: translate(-8px, 6px); }
+            100% { transform: translate(0, 0); }
+        }
+        .shake-hit { animation: hitShake 0.15s; }
+
+        /* Финальный экран выживания */
+        #win-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #050805;
+            z-index: 200;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            font-family: "Courier New", monospace;
+        }
+    </style>
+</head>
+<body onclick="unlockAudio()">
+
+    <img id="cat-photo" src="cat.jfif" style="display:none;" alt="Cartoon Cat">
+
+    <!-- Сцена 1: Андрей в Оклахоме пишет Давиду в ICQ -->
+    <div class="icq-desktop" id="icq-scene">
+        <div class="icq-window">
+            <div class="icq-header">
+                <span>🌼 ICQ 7 — Андрей (Оклахома, США)</span>
+                <span>2011</span>
+            </div>
+            <div class="icq-sub">
+                Контакт: <strong>David_TX (Техас)</strong> — <span style="color:#cc0000; font-weight:bold;">● Не в сети (был в 01:02)</span>
+            </div>
+            <div class="icq-chat" id="icq-log"></div>
+            <div class="icq-controls" id="icq-controls"></div>
+        </div>
+    </div>
+
+    <!-- Сцена 2: Внутри дома Давида в Техасе -->
+    <div id="house-scene">
+        <div class="boss-bar-wrap" id="boss-ui">
+            <div style="font-size:11px; color:#ffaaaa; margin-bottom:3px;">CARTOON CAT (ОТСТУПЛЕНИЕ)</div>
+            <div class="boss-bar" id="boss-hp"></div>
+        </div>
+
+        <div class="hallway" id="hallway-box">
+            <canvas id="monster-canvas" width="340" height="430"></canvas>
+        </div>
+
+        <!-- Топор в руках Андрея -->
+        <div class="axe-container" id="axe-el">
+            <div class="axe-handle"></div>
+            <div class="axe-blade"></div>
+        </div>
+
+        <div class="bottom-ui">
+            <div class="caption" id="house-caption">
+                Андрей приехал из Оклахомы в Техас. Дверь в дом Давида выбита, внутри полная темнота...
+            </div>
+            <button class="fight-btn" id="axe-btn" style="display:none;" onclick="swingAxe()">
+                🪓 РУБИТЬ ТОПОРОМ!!
+            </button>
+        </div>
+    </div>
+
+    <!-- Финал -->
+    <div id="win-screen">
+        <h1 style="color:#5cd65c; letter-spacing:3px; margin-bottom:10px;">CARTOON CAT СБЕЖАЛ</h1>
+        <p style="color:#ccc; max-width:520px; font-size:15px; line-height:1.6;">
+            После нескольких тяжёлых ударов топором существо издало искажённый мультяшный визг, выпрыгнуло в разбитое окно и скрылось в ночной прерии Техаса.<br><br>
+            Андрей выжил, но в комнате Давида он нашёл только дымящийся монитор Windows XP...
+        </p>
+        <button class="fight-btn" style="margin-top:20px; border-color:#5cd65c; color:#5cd65c;" onclick="location.reload()">
+            ↺ ПРОЙТИ ЗАНОВО
+        </button>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+        function unlockAudio() { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }
+
+        function playTone(freq, type, dur, vol = 0.08) {
+            if (!audioCtx || audioCtx.state === 'suspended') return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.value = freq; gain.gain.value = vol;
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); setTimeout(() => osc.stop(), dur);
+        }
+
+        // Легендарный звук ICQ ("О-оу!")
+        function playICQSound() {
+            playTone(580, 'sine', 120, 0.08);
+            setTimeout(() => playTone(880, 'sine', 180, 0.08), 130);
+        }
+
+        // Звук удара топором
+        function playAxeHit() {
+            playTone(110, 'sawtooth', 140, 0.25);
+            setTimeout(() => playTone(65, 'square', 180, 0.2), 40);
+        }
+        function addICQ(sender, text, color) {
+            playICQSound();
+            const log = document.getElementById('icq-log');
+            log.innerHTML += `<div class="icq-msg"><strong style="color:${color};">${sender}:</strong> ${text}</div>`;
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function setICQButtons(list) {
+            const box = document.getElementById('icq-controls');
+            box.innerHTML = '';
+            list.forEach(b => {
+                const btn = document.createElement('button');
+                btn.className = 'icq-btn';
+                btn.innerText = "> " + b.text;
+                btn.onclick = b.action;
+                box.appendChild(btn);
+            });
+        }
+
+        // Старт истории в ICQ (Оклахома -> Техас)
+        window.onload = () => {
+            setTimeout(() => {
+                addICQ("Андрей", "Давид, здорова! Ты чего в сеть не заходишь? У вас там в Техасе по новостям передают какую-то дичь про перехват эфира.", "#0055aa");
+                setTimeout(() => {
+                    addICQ("Система ICQ", "Сообщение не доставлено. Пользователь David_TX не в сети.", "#888");
+                    setICQButtons([
+                        {
+                            text: "Написать ещё раз: «Бро, ответь, я уже начинаю переживать!»",
+                            action: () => {
+                                addICQ("Андрей", "Бро, ответь, я уже начинаю переживать!", "#0055aa");
+                                document.getElementById('icq-controls').innerHTML = '';
+                                setTimeout(() => {
+                                    addICQ("Система ICQ", "Ошибка доставки. Абонент недоступен.", "#cc0000");
+                                    setICQButtons([
+                                        {
+                                            text: "«Всё, я завожу машину. Еду из Оклахомы к нему в Техас, возьму с собой топор на всякий случай.»",
+                                            action: travelToTexas
+                                        }
+                                    ]);
+                                }, 1000);
+                            }
+                        }
+                    ]);
+                }, 1100);
+            }, 600);
+        };
+
+        // Отрисовка Cartoon Cat (твоё фото cat.jfif без фона)
+        function renderCat(scale = 1.0, alpha = 1.0) {
+            const c = document.getElementById('monster-canvas');
+            const ctx = c.getContext('2d');
+            const img = document.getElementById('cat-photo');
+
+            ctx.clearRect(0, 0, c.width, c.height);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+
+            if (img && img.complete && img.naturalWidth > 0) {
+                ctx.filter = "contrast(1.65) brightness(0.95) sepia(0.25)";
+                let aspect = img.naturalWidth / img.naturalHeight;
+                let drawH = 390 * scale;
+                let drawW = drawH * aspect;
+                let drawX = (c.width - drawW) / 2;
+                let drawY = c.height - drawH;
+
+                ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+                let grad = ctx.createRadialGradient(c.width/2, c.height/2, drawW*0.2, c.width/2, c.height/2, drawW*0.58);
+                grad.addColorStop(0, "rgba(0,0,0,0)");
+                grad.addColorStop(1, "rgba(0,0,0,0.98)");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, c.width, c.height);
+            } else {
+                ctx.fillStyle = "#050505";
+                ctx.fillRect(110, 40, 120 * scale, 390 * scale);
+                ctx.fillStyle = "#fff";
+                ctx.fillRect(140, 85, 16, 16);
+                ctx.fillRect(185, 85, 16, 16);
+            }
+            ctx.restore();
+        }
+
+        let hitsDone = 0;
+        const maxHits = 5;
+
+        function travelToTexas() {
+            unlockAudio();
+            document.getElementById('icq-scene').style.display = 'none';
+            document.getElementById('house-scene').style.display = 'flex';
+
+            const cap = document.getElementById('house-caption');
+            cap.innerText = "02:30 ночи. Андрей зашёл в тёмный дом Давида в Техасе, крепко сжимая пожарный топор...";
+
+            // Через 2.5 сек из темноты нападает Cartoon Cat!
+            setTimeout(() => {
+                playTone(80, 'sawtooth', 900, 0.22);
+                renderCat(1.0, 1.0);
+                document.getElementById('boss-ui').style.display = 'block';
+                cap.innerHTML = "<strong style='color:#ff3333;'>ОН ВЫПРЫГНУЛ ИЗ ТЕМНОТЫ НА АНДРЕЯ!! РУБИ ЕГО ТОПОРОМ!!</strong>";
+                document.getElementById('axe-btn').style.display = 'inline-block';
+            }, 2500);
+        }
+
+        function swingAxe() {
+            const axe = document.getElementById('axe-el');
+            const hall = document.getElementById('hallway-box');
+            const cap = document.getElementById('house-caption');
+
+            // Анимация взмаха топором
+            axe.classList.add('axe-swing');
+            hall.classList.add('shake-hit');
+            playAxeHit();
+
+            setTimeout(() => {
+                axe.classList.remove('axe-swing');
+                hall.classList.remove('shake-hit');
+            }, 140);
+
+            hitsDone++;
+            let hpPercent = Math.max(0, 100 - (hitsDone * (100 / maxHits)));
+            document.getElementById('boss-hp').style.width = hpPercent + "%";
+
+            if (hitsDone === 1) {
+                cap.innerText = "УДАР! Лезвие топора глубоко вошло в чёрную плоть! Существо зашипело!";
+                renderCat(0.95, 1.0);
+            } else if (hitsDone === 2) {
+                cap.innerText = "ЕЩЁ УДАР! Андрей отбивается топором, не подпуская тварь к горлу!";
+                renderCat(0.88, 0.9);
+            } else if (hitsDone === 3) {
+                cap.innerText = "Cartoon Cat отшатывается назад — он не ожидал такого отпора!";
+                renderCat(0.80, 0.8);
+            } else if (hitsDone === 4) {
+                cap.innerText = "ЕЩЁ ОДИН УДАР ПО ЛАПАМ! Он начинает отступать к окну!";
+                renderCat(0.70, 0.65);
+            } else if (hitsDone >= maxHits) {
+                document.getElementById('axe-btn').style.display = 'none';
+                document.getElementById('boss-ui').style.display = 'none';
+                playTone(320, 'sawtooth', 700, 0.2); // Визг отступления
+                renderCat(0.45, 0.25);
+                cap.innerHTML = "<strong style='color:#5cd65c;'>ОН НЕ ВЫДЕРЖАЛ И УБЕЖАЛ В ОКНО!!</strong>";
+
+                setTimeout(() => {
+                    document.getElementById('house-scene').style.display = 'none';
+                    document.getElementById('win-screen').style.display = 'flex';
+                }, 1600);
+            }
+        }
+    </script>
+</body>
+</html>
